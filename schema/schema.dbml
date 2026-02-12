@@ -1,0 +1,17 @@
+// Schema DBML para A2A Project
+// Compatible con dbdiagram.io y herramientas DBML
+// Uso: importar en https://dbdiagram.io o con dbml-renderer
+
+Project a2a_project {
+  database_type: 'PostgreSQL'
+  Note: 'Logs de comunicación entre agentes (Investigador → Editor)'
+}
+
+Table agent_logs {
+  id serial [pk, increment, note: 'Identificador único del log']
+  agent_name varchar(100) [not null, note: 'Nombre del agente: Investigador, Editor']
+  message text [not null, note: 'Contenido generado por el agente']
+  timestamp timestamptz [not null, default: `now()`, note: 'Momento de creación del registro']
+
+  Note: 'Registra cada respuesta generada por los agentes A2A para trazabilidad y consumo por otros agentes'
+}

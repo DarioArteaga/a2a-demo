@@ -1,0 +1,20 @@
+// Prisma schema para el proyecto A2A (Agent-to-Agent)
+// Migraciones: npx prisma migrate dev
+// Generar cliente: npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model AgentLog {
+  id         Int      @id @default(autoincrement())
+  agentName  String   @map("agent_name") @db.VarChar(100)
+  message    String   @db.Text
+  timestamp  DateTime @default(now())
+
+  @@map("agent_logs")
+}

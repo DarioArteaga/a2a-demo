@@ -1,0 +1,9 @@
+{
+  "name": "a2a-project",
+  "private": true,
+  "description": "Demo A2A - Prisma CLI necesita dotenv para cargar .env en prisma.config.ts",
+  "devDependencies": {
+    "dotenv": "^16.4.5",
+    "prisma": "^7.4.0"
+  }
+}
